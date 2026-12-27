@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -31,6 +32,17 @@ pipeline {
             }
         }
 
+        stage('SonarQube Code Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Server') {
+                    sh '''
+                        mvn -B sonar:sonar \
+                        -Dsonar.projectKey=devsecops-java-app
+                    '''
+                }
+            }
+        }
+
         stage('Archive Application') {
             steps {
                 archiveArtifacts artifacts: 'target/*.jar',
@@ -39,3 +51,4 @@ pipeline {
         }
     }
 }
+
