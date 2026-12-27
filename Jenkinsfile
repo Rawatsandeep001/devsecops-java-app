@@ -33,15 +33,15 @@ pipeline {
         }
 
         stage('SonarQube Code Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube-Server') {
-                    sh '''
-                        mvn -B sonar:sonar \
-                        -Dsonar.projectKey=devsecops-java-app
-                    '''
-                }
-            }
+    steps {
+        withSonarQubeEnv('SonarQube-Server') {
+            sh '''
+                mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
+                -Dsonar.projectKey=devsecops-java-app
+            '''
         }
+    }
+}
 
         stage('Archive Application') {
             steps {
