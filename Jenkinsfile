@@ -13,6 +13,14 @@ pipeline {
             }
         }
 
+    stage('Gitleaks Secret Scan') {
+    steps {
+        sh '''
+            gitleaks git . --redact --verbose
+        '''
+    }
+}
+
         stage('Verify Tools') {
             steps {
                 sh '''
