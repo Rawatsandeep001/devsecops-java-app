@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devsecops-java-app
+  namespace: devsecops
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devsecops-java-app
+  template:
+    metadata:
+      labels:
+        app: devsecops-java-app
+    spec:
+      containers:
+        - name: devsecops-java-app
+          image: 25691/devsecops-java-app:v1
+          ports:
+            - containerPort: 8081
